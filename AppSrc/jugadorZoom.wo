@@ -1,14 +1,22 @@
-Use cWebView.pkg
+﻿Use cWebView.pkg
 Use cWebPanel.pkg
 Use cWebForm.pkg
 Use cWebButton.pkg
+Use cWebCombo.pkg
+Use cWebList.pkg
+Use cWebColumn.pkg
 Use cjugadorDataDictionary.dd
+Use cjugadorposicionDataDictionary.dd
 
 Object oJugadorZoom is a cWebView
     Set psCaption to "Jugador"
 
     Object oJugadorDDO is a cjugadorDataDictionary
         Set DDO_Server to Self
+    End_Object
+
+    Object oJugadorPosicionDDO is a cjugadorposicionDataDictionary
+        Set DDO_Server to oJugadorDDO
     End_Object
 
     Object oWebMainPanel is a cWebPanel
@@ -33,7 +41,7 @@ Object oJugadorZoom is a cWebView
             Set piColumnSpan to 9
         End_Object
 
-        Object oNacionalidadForm is a cWebForm
+        Object oNacionalidadCombo is a cWebCombo
             Entry_Item jugador.Nacionalidad
             Set psCaption to "Nacionalidad"
             Set piColumnSpan to 6
@@ -71,6 +79,43 @@ Object oJugadorZoom is a cWebView
             End_Procedure
         End_Object
 
+        Object oEditarPosicionesBtn is a cWebButton
+            Set psCaption to "Editar Posiciones"
+            Set piColumnSpan to 3
+
+            WebRegisterPath ntNavigateForward oSelectJugadorPosicion
+
+            Procedure OnClick
+                Send NavigatePath
+            End_Procedure
+        End_Object
+
+        Object oPosicionesJugadorList is a cWebList
+            Set piColumnSpan to 12
+            Set Server to oJugadorPosicionDDO
+
+            Object oJPPosNombreCol is a cWebColumn
+                Entry_Item posicion.Nombre
+                Set psCaption to "Posicion"
+                Set pbSortable to True
+            End_Object
+
+        End_Object
+
     End_Object
+
+    // Cargar items del combo tras construir todos los objetos
+    Procedure OnNavigateForward tWebNavigateData NavigateData Handle hoInvokingView Handle hoInvokingObject
+        String sDesc
+        Forward Send OnNavigateForward NavigateData hoInvokingView hoInvokingObject
+        Send AddComboItem of oNacionalidadCombo "" "(Seleccionar)"
+        Move "NAC" to CodeType.Type
+        Find GE CodeType by Index.1
+        While (Found and CodeType.Type = "NAC")
+            Move CodeType.Description to sDesc
+            Send AddComboItem of oNacionalidadCombo sDesc sDesc
+            Find GT CodeType by Index.1
+        Loop
+    End_Procedure
 
 End_Object

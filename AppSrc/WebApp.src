@@ -92,6 +92,14 @@ Object oWebApp is a cWebApp
                         End_Procedure
                     End_Object
 
+                    Object oSubirFiles_itm is a cWebMenuItem
+                        Set psCaption to "Subir Archivos"
+                        WebRegisterPath ntNavigateBegin oSubirFiles
+                        Procedure OnClick
+                            Send NavigatePath
+                        End_Procedure
+                    End_Object
+
                 End_Object
 
                 Object oSignOut_itm is a cWebMenuItem
@@ -176,15 +184,17 @@ Object oWebApp is a cWebApp
     Set phoDefaultView to oDashboard
 
     Use ligaSelect.wo
-    Use ligaZoom.wo
     Use equipoSelect.wo
     Use equipoZoom.wo
+    Use ligaZoom.wo
     Use entrenadorSelect.wo
     Use entrenadorZoom.wo
     Use jugadorSelect.wo
+    Use selectJugadorPosicion.wo
     Use jugadorZoom.wo
     Use posicionSelect.wo
     Use posicionZoom.wo
+    Use SubirFiles.wo
 
 End_Object
 

@@ -2,6 +2,8 @@
 
 Open entrenador
 Open equipo
+Open CodeMast
+Open CodeType
 
 Class centrenadorDataDictionary is a DataDictionary
     
@@ -15,6 +17,15 @@ Class centrenadorDataDictionary is a DataDictionary
         Set Foreign_Field_Option DD_KEYFIELD DD_FINDREQ to True
         Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
         Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
+
+        // Proteger la clave primaria
+        Set Key_Field_State Field entrenador.ID to True
+
+        // Nombre y Apellido obligatorios y no modificables directamente
+        Set Field_Option Field entrenador.Nombre DD_NOPUT to True
+        Set Field_Option Field entrenador.Nombre DD_REQUIRED to True
+        Set Field_Option Field entrenador.Apellido DD_NOPUT to True
+        Set Field_Option Field entrenador.Apellido DD_REQUIRED to True
 
     End_Procedure
 

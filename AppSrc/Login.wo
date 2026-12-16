@@ -15,10 +15,10 @@ Object oLogin is a cWebView
     Set pbServerOnSubmit to True
     
     Set psStateViewName to "Login"
-    Set pbStateReplace to True  // Always replace the state so the login never becomes its own history item
+    Set pbStateReplace to True  // Siempre reemplazar el estado para que el login nunca aparezca en el historial
     
     { WebProperty=Server }
-    Property String psPrevStateHash ""  // Remember the state hash that the user navigated too so we can redirect after login
+    Property String psPrevStateHash ""  // Recordar el hash de estado al que navegó el usuario para redirigir tras el login
     
     Delegate Set phoLoginView to Self
     
@@ -42,7 +42,7 @@ Object oLogin is a cWebView
         Set piColumnIndex to 1
         Set piHeight to 160
         
-        WebSetResponsive piHeight rmMobile to 100  // Best for small smart phones
+        WebSetResponsive piHeight rmMobile to 100  // Óptimo para smartphones pequeños
     End_Object
     
     Object oLoginName is a cWebForm
@@ -108,7 +108,7 @@ Object oLogin is a cWebView
             WebGet psPrevStateHash to sPrevStateHash
             Send NavigateToStateHash of ghoWebApp sPrevStateHash True
             
-            // clear the login values. we don't want to return the login id & password as synchronized properties....
+            // Limpiar los valores de login. No queremos devolver el usuario y contraseña como propiedades sincronizadas.
             WebSet psValue of oLoginName to ""
             WebSet psValue of oPassword  to ""
             WebSet pbVisible of oWarning to False
@@ -117,7 +117,7 @@ Object oLogin is a cWebView
             WebSet pbVisible of oWarning to True
         End
     End_Procedure
-    
+
     Procedure OnSubmit
         Send DoLogin
     End_Procedure
@@ -127,7 +127,7 @@ Object oLogin is a cWebView
         
         Forward Send OnLoad
         
-        //  Store the current state so we can go back to that later (only if it points to a different view)
+        //  Guardar el estado actual para poder volver a él más tarde (solo si apunta a una vista diferente)
         Get StateHash of ghoWebApp to sPrevStateHash
         Send ParseViewStateHash sPrevStateHash (&sView)
         If (Lowercase(sView) <> Lowercase(psStateViewName(Self))) Begin
@@ -137,7 +137,7 @@ Object oLogin is a cWebView
     End_Procedure
     
     Procedure OnBeforeShow
-        //  Hide header & apply nice background style
+        //  Ocultar cabecera y aplicar fondo de pantalla de login
         Send HideHeader to ghoWebApp
         WebSet psCSSClass of ghoWebApp to "LoginBackground"
     End_Procedure

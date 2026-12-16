@@ -16,6 +16,13 @@ Class cposicionDataDictionary is a DataDictionary
         Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
         Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
 
+        // Proteger la clave primaria
+        Set Key_Field_State Field posicion.ID to True
+
+        // Nombre obligatorio y no modificable directamente
+        Set Field_Option Field posicion.Nombre DD_NOPUT to True
+        Set Field_Option Field posicion.Nombre DD_REQUIRED to True
+
     End_Procedure
 
 End_Class
