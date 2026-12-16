@@ -1,0 +1,201 @@
+Use cWebView.pkg
+Use cWebPanel.pkg
+Use cWebButton.pkg
+Use cWebGroup.pkg
+Use cWebLabel.pkg
+Use cWebFileUploadButton.pkg
+Use cWebHtmlBox.pkg
+
+Object oSubirFiles is a cWebView
+    Set psCaption to "Subir Archivos PDF"
+
+    // Devuelve la ruta de la carpeta blanco (dentro de la carpeta de uploads del workspace)
+    Function sPDFPathBlanco Returns String
+        String sPath
+        Get UploadFolder False to sPath
+        Function_Return (sPath + "\blanco\")
+    End_Function
+
+    // Devuelve la ruta de la carpeta negro
+    Function sPDFPathNegro Returns String
+        String sPath
+        Get UploadFolder False to sPath
+        Function_Return (sPath + "\negro\")
+    End_Function
+
+    Procedure OnLoad
+        Send RefrescarListas
+    End_Procedure
+
+    // Lee los archivos PDF de cada carpeta y actualiza los HTMLBox
+    Procedure RefrescarListas
+        String sPathBlanco sPathNegro sNombre sHtmlBlanco sHtmlNegro
+
+        Get sPDFPathBlanco to sPathBlanco
+        Get sPDFPathNegro  to sPathNegro
+
+        Move "<ul>" to sHtmlBlanco
+        Move "<ul>" to sHtmlNegro
+
+        // Leer carpeta blanco
+        Direct_Input ("dir " + sPathBlanco + "*.pdf /b 2>nul")
+        While (not(SeqEof))
+            Readln sNombre
+            If (Trim(sNombre) <> "") Begin
+                Move (sHtmlBlanco + "<li>" + Trim(sNombre) + "</li>") to sHtmlBlanco
+            End
+        Loop
+        Close_Input
+        Move (sHtmlBlanco + "</ul>") to sHtmlBlanco
+
+        // Leer carpeta negro
+        Direct_Input ("dir " + sPathNegro + "*.pdf /b 2>nul")
+        While (not(SeqEof))
+            Readln sNombre
+            If (Trim(sNombre) <> "") Begin
+                Move (sHtmlNegro + "<li>" + Trim(sNombre) + "</li>") to sHtmlNegro
+            End
+        Loop
+        Close_Input
+        Move (sHtmlNegro + "</ul>") to sHtmlNegro
+
+        WebSet psHtml of oContenidoBlanco to sHtmlBlanco
+        WebSet psHtml of oContenidoNegro  to sHtmlNegro
+    End_Procedure
+
+    Object oWebMainPanel is a cWebPanel
+        Set piColumnCount to 12
+
+        // --- Etiqueta y botón de subida a carpeta 'blanco' ---
+        Object oUploadLabel is a cWebLabel
+            Set psCaption to "Subir PDF a carpeta Blanco:"
+            Set piColumnSpan to 5
+        End_Object
+
+        Object oUploadBtn is a cWebFileUploadButton
+            Set psCaption to "Seleccionar PDF..."
+            Set piColumnSpan to 4
+            Set psAccept to ".pdf,application/pdf"
+            Set pbMultiFile to False
+
+            // Devuelve la ruta donde se guardará el archivo subido
+            Function OnFileUpload String sFileName Integer iBytes String sMime Returns String
+                String sExt sDest sPathBlanco
+                Boolean bExists
+
+                // Validar extensión PDF
+                Move (Lowercase(Right(sFileName, 4))) to sExt
+                If (sExt <> ".pdf") Begin
+                    Function_Return ""
+                End
+
+                Get sPDFPathBlanco of oSubirFiles to sPathBlanco
+                Move (sPathBlanco + sFileName) to sDest
+
+                // Si ya existe el archivo, borrarlo antes
+                File_Exist sDest bExists
+                If bExists Begin
+                    EraseFile sDest
+                End
+
+                Function_Return sDest
+            End_Function
+
+            Procedure OnFileFinished String sFileName String sLocalPath
+                Forward Send OnFileFinished sFileName sLocalPath
+                Send RefrescarListas of oSubirFiles
+            End_Procedure
+
+        End_Object
+
+        // --- Grupo Blanco ---
+        Object oGrupoBlanco is a cWebGroup
+            Set psCaption to "Carpeta: Blanco"
+            Set piColumnSpan to 6
+
+            Object oContenidoBlanco is a cWebHtmlBox
+                Set piColumnSpan to 12
+                Set psHtml to "<ul><li>(vacío)</li></ul>"
+            End_Object
+
+            Object oMoverANegroBtn is a cWebButton
+                Set psCaption to "Mover último PDF a Negro >"
+                Set piColumnSpan to 12
+
+                Procedure OnClick
+                    String sPathBlanco sPathNegro sNombre
+
+                    Get sPDFPathBlanco of oSubirFiles to sPathBlanco
+                    Get sPDFPathNegro  of oSubirFiles to sPathNegro
+
+                    // Leer el PDF más reciente de la carpeta blanco
+                    Direct_Input ("dir " + sPathBlanco + "*.pdf /b /o-d 2>nul")
+                    Readln sNombre
+                    Close_Input
+
+                    If (Trim(sNombre) <> "") Begin
+                        Move (Trim(sNombre)) to sNombre
+                        CopyFile (sPathBlanco + sNombre) to (sPathNegro + sNombre)
+                        EraseFile (sPathBlanco + sNombre)
+                        Send RefrescarListas of oSubirFiles
+                    End
+                    Else Begin
+                        Send UserError "No hay archivos PDF en la carpeta Blanco." "Aviso"
+                    End
+                End_Procedure
+            End_Object
+
+        End_Object
+
+        // --- Grupo Negro ---
+        Object oGrupoNegro is a cWebGroup
+            Set psCaption to "Carpeta: Negro"
+            Set piColumnSpan to 6
+
+            Object oContenidoNegro is a cWebHtmlBox
+                Set piColumnSpan to 12
+                Set psHtml to "<ul><li>(vacío)</li></ul>"
+            End_Object
+
+            Object oMoverABlancoBtn is a cWebButton
+                Set psCaption to "< Mover último PDF a Blanco"
+                Set piColumnSpan to 12
+
+                Procedure OnClick
+                    String sPathBlanco sPathNegro sNombre
+
+                    Get sPDFPathBlanco of oSubirFiles to sPathBlanco
+                    Get sPDFPathNegro  of oSubirFiles to sPathNegro
+
+                    // Leer el PDF más reciente de la carpeta negro
+                    Direct_Input ("dir " + sPathNegro + "*.pdf /b /o-d 2>nul")
+                    Readln sNombre
+                    Close_Input
+
+                    If (Trim(sNombre) <> "") Begin
+                        Move (Trim(sNombre)) to sNombre
+                        CopyFile (sPathNegro + sNombre) to (sPathBlanco + sNombre)
+                        EraseFile (sPathNegro + sNombre)
+                        Send RefrescarListas of oSubirFiles
+                    End
+                    Else Begin
+                        Send UserError "No hay archivos PDF en la carpeta Negro." "Aviso"
+                    End
+                End_Procedure
+            End_Object
+
+        End_Object
+
+        // --- Botón Refrescar ---
+        Object oRefrescarBtn is a cWebButton
+            Set psCaption to "Refrescar listas"
+            Set piColumnSpan to 3
+
+            Procedure OnClick
+                Send RefrescarListas of oSubirFiles
+            End_Procedure
+        End_Object
+
+    End_Object
+
+End_Object

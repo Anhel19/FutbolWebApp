@@ -14,17 +14,17 @@ Use cWebColumn.pkg
 Object oDashboard is a cWebView
 
     // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    // Add a DDO Structure
+    // Estructura DDO
     //
-    // There is no need to synchronize a DD structure on the client so we do
-    // not set the Server property or send ADDOStructure. We will simply use
-    // DDO's to mine data and generate HTML for our cWebHTMLBox objects.
-    // It is the HTML in these objects that is sent to the client each time
-    // this page is shown.
+    // No es necesario sincronizar una estructura DD en el cliente, por lo que
+    // no establecemos la propiedad Server ni enviamos ADDOStructure. Usaremos
+    // DDOs para extraer datos y generar HTML para los objetos cWebHTMLBox.
+    // Es el HTML de estos objetos el que se envía al cliente cada vez
+    // que se muestra esta página.
     //
-    // Also, it is important for the drill-down Navigation interface that we
-    // do not set the Server property to some DDO because this will affect
-    // constraints in the next view that we navigate to.
+    // Además, es importante para la interfaz de navegación drill-down que no
+    // establezcamos la propiedad Server a ningún DDO, ya que esto afectaría
+    // las restricciones (constraints) en la siguiente vista a la que naveguemos.
     // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
     Set piMaxWidth to 1024
@@ -38,7 +38,7 @@ Object oDashboard is a cWebView
         Set piColumnCount to 24
 
         // - - - - - - - - - - - - - - -
-        // Main Panel's Responsive Rules
+        // Reglas Responsive del Panel Principal
         // - - - - - - - - - - - - - - -
         WebSetResponsive piColumnCount rmMobile to 1
         WebSetResponsive piColumnCount rmTabletPortrait to 16
@@ -141,12 +141,27 @@ Object oDashboard is a cWebView
 
             End_Object
 
+            // --- Fila 4 ---
+            Object oSubirFilesTile is a cWebHtmlBox
+                Set pbServerOnClick to True
+                Set piColumnSpan to 6
+                Set psCSSClass to "Tile Dark"
+                Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div class="Tile_Title">Subir Archivos</div><div class="Tile_Subtitle">Subir PDFs</div></div>'
+
+                WebRegisterPath ntNavigateForward oSubirFiles
+
+                Procedure OnClick String sId String sParam
+                    Send NavigatePath
+                End_Procedure
+
+            End_Object
+
         End_Object
 
     End_Object
 
     Procedure OnBeforeShow
-        // Each time this view is shown we will update the appropriate information.
+        // Cada vez que se muestra esta vista, actualizamos la información correspondiente.
     End_Procedure
 
 End_Object

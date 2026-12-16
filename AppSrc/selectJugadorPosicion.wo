@@ -16,7 +16,7 @@ Object oSelectJugadorPosicion is a cWebView
     End_Object
 
     Object oJugadorPosicionDDO is a cjugadorposicionDataDictionary
-        Set DDO_Server to Self
+        Set DDO_Server to oJugadorDDO
     End_Object
 
     Object oPosicionDDO is a cposicionDataDictionary
@@ -64,6 +64,7 @@ Object oSelectJugadorPosicion is a cWebView
         Object oTodasPosicionesList is a cWebList
             Set pbServerOnRowClick to True
             Set piColumnSpan to 12
+            Set Server to oPosicionDDO
 
             Object oPosIdCol is a cWebColumn
                 Entry_Item posicion.ID
@@ -83,6 +84,7 @@ Object oSelectJugadorPosicion is a cWebView
         Object oPosicionesJugadorList is a cWebList
             Set pbServerOnRowClick to True
             Set piColumnSpan to 12
+            Set Server to oJugadorPosicionDDO
 
             Object oJPPosIdCol is a cWebColumn
                 Entry_Item jugadorposicion.PosicionID

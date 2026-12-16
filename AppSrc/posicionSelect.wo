@@ -30,6 +30,7 @@ Object oPosicionSelect is a cWebView
         Object oPosicionList is a cWebList
             Set pbServerOnRowClick to True
             Set piColumnSpan to 12
+            Set Server to oPosicionDDO
 
             Object oIdCol is a cWebColumn
                 Entry_Item posicion.ID

@@ -90,7 +90,7 @@ Object oLoginDialog is a cWebModalDialog
                 Send Show of hoDefaultView
             End
             
-            // clear the login values. we don't want to return the login id & password as synchronized properties....
+            // Limpiar los valores de login. No queremos devolver el usuario y contraseña como propiedades sincronizadas.
             WebSet psValue of oLoginName to ""
             WebSet psValue of oPassword  to ""
             WebSet pbVisible of oWarning to False

@@ -431,18 +431,17 @@ a:active  { color: #111111; }
 }
 
 .Tile_Title {
-    font-size: 13px !important;
+    font-size: 11px !important;
     font-weight: 800 !important;
     color: #FFD600 !important;
     text-transform: uppercase !important;
-    letter-spacing: 0.08em !important;
+    letter-spacing: 0.05em !important;
     line-height: 1.3 !important;
-    white-space: nowrap !important;
+    white-space: normal !important;
     overflow: hidden !important;
-    text-overflow: ellipsis !important;
     display: block !important;
     width: 100% !important;
-    word-break: keep-all !important;
+    word-break: break-word !important;
     text-shadow:
         0 0 8px  rgba(255, 214, 0, 0.9),
         0 0 20px rgba(255, 214, 0, 0.5),
@@ -452,8 +451,8 @@ a:active  { color: #111111; }
 .Tile .Tile_Title,
 .WebHtmlBox.Tile .Tile_Title,
 div.Tile_Title {
-    font-size: 13px !important;
-    white-space: nowrap !important;
+    font-size: 11px !important;
+    white-space: normal !important;
     text-shadow:
         0 0 8px  rgba(255, 214, 0, 0.9),
         0 0 20px rgba(255, 214, 0, 0.5),

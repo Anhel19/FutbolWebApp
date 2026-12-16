@@ -30,6 +30,7 @@ Object oEquipoSelect is a cWebView
         Object oEquipoList is a cWebList
             Set pbServerOnRowClick to True
             Set piColumnSpan to 12
+            Set Server to oEquipoDDO
 
             Object oIdCol is a cWebColumn
                 Entry_Item equipo.ID

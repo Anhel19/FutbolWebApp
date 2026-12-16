@@ -3,72 +3,126 @@ Use cWebPanel.pkg
 Use cWebList.pkg
 Use cWebColumn.pkg
 Use cWebButton.pkg
+Use cWebForm.pkg
 Use cjugadorDataDictionary.dd
 
 Object oJugadorSelect is a cWebView
     Set psCaption to "Jugadores"
+    Set piColumnCount to 12
 
-    Object oJugadorDDO is a cjugadorDataDictionary
-        Set DDO_Server to Self
+    Property String psFiltroNac    ""
+    Property String psFiltroEquipo ""
+
+    // 1. Formularios de filtro (declarados primero)
+    Object oFiltroNacionalidad is a cWebForm
+        Set psCaption to "Nacionalidad"
+        Set piColumnSpan to 3
     End_Object
 
-    Object oWebMainPanel is a cWebPanel
-        Set piColumnCount to 12
+    Object oFiltroEquipoNombre is a cWebForm
+        Set psCaption to "Equipo"
+        Set piColumnSpan to 3
+    End_Object
 
-        Object oNewBtn is a cWebButton
-            Set psCaption to "Nuevo"
-            Set piColumnSpan to 2
+    // 2. DDO (despues de los filtros; OnConstrain usa propiedades del view)
+    Object oJugadorDDO is a cjugadorDataDictionary
+        Set DDO_Server to Self
 
-            WebRegisterPath ntNavigateForward oJugadorZoom
+        Procedure OnConstrain
+            String sNac sEquipo
+            Get psFiltroNac    of oJugadorSelect to sNac
+            Get psFiltroEquipo of oJugadorSelect to sEquipo
+            If (Trim(sNac) <> "") Begin
+                Constrain jugador.Nacionalidad eq (Trim(sNac))
+            End
+            If (Trim(sEquipo) <> "") Begin
+                Constrain equipo.Nombre eq (Trim(sEquipo))
+            End
+        End_Procedure
+    End_Object
 
-            Procedure OnClick
-                Send Request_Clear of oJugadorDDO
-                Send NavigatePath
-            End_Procedure
+    // 3. Lista (despues del DDO)
+    Object oJugadorList is a cWebList
+        Set pbServerOnRowClick to True
+        Set piColumnSpan to 12
+        Set Server to oJugadorDDO
+
+        Object oIdCol is a cWebColumn
+            Entry_Item jugador.ID
+            Set psCaption to "ID"
+            Set piWidth to 60
+            Set pbSortable to True
         End_Object
 
-        Object oJugadorList is a cWebList
-            Set pbServerOnRowClick to True
-            Set piColumnSpan to 12
-
-            Object oIdCol is a cWebColumn
-                Entry_Item jugador.ID
-                Set psCaption to "ID"
-                Set piWidth to 60
-                Set pbSortable to True
-            End_Object
-
-            Object oNombreCol is a cWebColumn
-                Entry_Item jugador.Nombre
-                Set psCaption to "Nombre"
-                Set pbSortable to True
-            End_Object
-
-            Object oApellidoCol is a cWebColumn
-                Entry_Item jugador.Apellido
-                Set psCaption to "Apellido"
-                Set pbSortable to True
-            End_Object
-
-            Object oNacionalidadCol is a cWebColumn
-                Entry_Item jugador.Nacionalidad
-                Set psCaption to "Nacionalidad"
-                Set pbSortable to True
-            End_Object
-
-            Object oEquipoCol is a cWebColumn
-                Entry_Item equipo.Nombre
-                Set psCaption to "Equipo"
-                Set pbSortable to True
-            End_Object
-
-            WebRegisterPath ntNavigateForward oJugadorZoom
-
-            Procedure OnRowClick String sRowId
-                Send NavigatePath
-            End_Procedure
+        Object oNombreCol is a cWebColumn
+            Entry_Item jugador.Nombre
+            Set psCaption to "Nombre"
+            Set pbSortable to True
         End_Object
 
+        Object oApellidoCol is a cWebColumn
+            Entry_Item jugador.Apellido
+            Set psCaption to "Apellido"
+            Set pbSortable to True
+        End_Object
+
+        Object oNacionalidadCol is a cWebColumn
+            Entry_Item jugador.Nacionalidad
+            Set psCaption to "Nacionalidad"
+            Set pbSortable to True
+        End_Object
+
+        Object oEquipoCol is a cWebColumn
+            Entry_Item equipo.Nombre
+            Set psCaption to "Equipo"
+            Set pbSortable to True
+        End_Object
+
+        WebRegisterPath ntNavigateForward oJugadorZoom
+
+        Procedure OnRowClick String sRowId
+            Send NavigatePath
+        End_Procedure
+    End_Object
+
+    // 4. Botones (despues de la lista: pueden referenciar oJugadorList y oJugadorDDO)
+    Object oNewBtn is a cWebButton
+        Set psCaption to "Nuevo"
+        Set piColumnSpan to 2
+
+        WebRegisterPath ntNavigateForward oJugadorZoom
+
+        Procedure OnClick
+            Send Request_Clear of oJugadorDDO
+            Send NavigatePath
+        End_Procedure
+    End_Object
+
+    Object oFiltrarBtn is a cWebButton
+        Set psCaption to "Filtrar"
+        Set piColumnSpan to 2
+
+        Procedure OnClick
+            String sNac sEquipo
+            WebGet psValue of oFiltroNacionalidad to sNac
+            WebGet psValue of oFiltroEquipoNombre to sEquipo
+            Set psFiltroNac    of oJugadorSelect to sNac
+            Set psFiltroEquipo of oJugadorSelect to sEquipo
+            Send GridRefresh of oJugadorList
+        End_Procedure
+    End_Object
+
+    Object oLimpiarFiltroBtn is a cWebButton
+        Set psCaption to "Limpiar"
+        Set piColumnSpan to 2
+
+        Procedure OnClick
+            WebSet psValue of oFiltroNacionalidad to ""
+            WebSet psValue of oFiltroEquipoNombre to ""
+            Set psFiltroNac    of oJugadorSelect to ""
+            Set psFiltroEquipo of oJugadorSelect to ""
+            Send GridRefresh of oJugadorList
+        End_Procedure
     End_Object
 
 End_Object

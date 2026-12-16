@@ -30,6 +30,7 @@ Object oLigaSelect is a cWebView
         Object oLigaList is a cWebList
             Set pbServerOnRowClick to True
             Set piColumnSpan to 12
+            Set Server to oLigaDDO
 
             Object oIdCol is a cWebColumn
                 Entry_Item liga.ID

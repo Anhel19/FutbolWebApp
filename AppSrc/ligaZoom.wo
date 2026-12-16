@@ -3,7 +3,7 @@ Use cWebPanel.pkg
 Use cWebForm.pkg
 Use cWebButton.pkg
 Use cligaDataDictionary.dd
-Use equipoSelect.wo
+
 Object oLigaZoom is a cWebView
     Set psCaption to "Liga"
 
@@ -47,7 +47,7 @@ Object oLigaZoom is a cWebView
 
         Object oEquiposMaxForm is a cWebForm
             Entry_Item liga.EquiposMax
-            Set psCaption to "Liga"
+            Set psCaption to "Max Equipos"
             
             Set piColumnSpan to 3
         End_Object

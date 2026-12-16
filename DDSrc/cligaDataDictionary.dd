@@ -16,6 +16,14 @@ Class cligaDataDictionary is a DataDictionary
         Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
         Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
 
+        // Proteger la clave primaria
+        Set Key_Field_State Field liga.ID to True
+
+        // Nombre no modificable directamente, Nombre y Pais obligatorios
+        Set Field_Option Field liga.Nombre DD_NOPUT to True
+        Set Field_Option Field liga.Nombre DD_REQUIRED to True
+        Set Field_Option Field liga.Pais DD_REQUIRED to True
+
     End_Procedure
 
 End_Class
